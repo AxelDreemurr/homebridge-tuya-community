@@ -1,6 +1,6 @@
 {
   "name": "homebridge-tuya-community",
-  "version": "3.3.2",
+  "version": "3.3.5",
   "description": "A Homebridge plugin to control Tuya devices locally. Community maintained version of homebridge-tuya that supports new device types.",
   "main": "index.js",
   "scripts": {
@@ -21,6 +21,16 @@
   },
   "author": "AxelDreemurr",
   "license": "MIT",
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/AxelDreemurr"
+    },
+    {
+      "type": "buymeacoffee",
+      "url": "https://buymeacoffee.com/axeldreemurr"
+    }
+  ],
   "bugs": {
     "url": "https://github.com/axeldreemurr/homebridge-tuya-community/issues"
   },
@@ -36,6 +46,7 @@
   },
   "keywords": [
     "homebridge-plugin",
+    "supports-hap",
     "homebridge",
     "homebridge-tuya",
     "tuya",
