@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. This project uses [semantic versioning](https://semver.org/).
 
+## 3.3.6 (2026-12-10)
+
+### 🐛 Bug Fixes
+
+- Fixed child bridge crashing on Homebridge v2 with `Cannot assign to property 'EnergyCharacteristics' of [object Module]`: `api.hap` is now a frozen ES module namespace, so energy characteristics are kept on the platform instead.
+- Fixed `CustomMultiLight` accessories using the removed `Accessory.Categories` API on Homebridge v2.
+
+### Changed
+
+- **Node v26 Support** - Updated `engines` to support Node v26
+
 ## 🎉 What's New in v3.3.4
 
 ### 🐛 Bug Fixes

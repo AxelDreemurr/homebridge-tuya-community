@@ -76,7 +76,8 @@ class TuyaLan {
 
         this.cachedAccessories = new Map();
         const { Characteristic: EnergyChar, Formats, Perms } = this.api.hap;
-        this.api.hap.EnergyCharacteristics = require('./lib/EnergyCharacteristics')(EnergyChar, Formats, Perms);
+        // api.hap is a frozen ES module namespace in newer Homebridge versions; keep custom characteristics on the platform
+        this.EnergyCharacteristics = require('./lib/EnergyCharacteristics')(EnergyChar, Formats, Perms);
 
         if (!this.config || !this.config.devices) {
             this.log('No devices found. Check that you have specified them in your config.json file.');
