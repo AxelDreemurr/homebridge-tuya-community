@@ -16,8 +16,12 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           registry-url: 'https://registry.npmjs.org'
+
+      # Trusted Publishing (OIDC) requires npm >= 11.5.1
+      - name: Update npm
+        run: npm install -g npm@latest
 
       - name: Cache npm dependencies
         uses: actions/cache@v4
@@ -50,5 +54,4 @@ jobs:
             echo "Publishing with 'latest' tag (stable)"
             npm publish --access public
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        # Authenticated via npm Trusted Publishing (OIDC); no NPM_TOKEN needed
